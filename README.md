@@ -1,5 +1,5 @@
 # MDK
-MDK - Malware Development Kit for x64 Windows Red Teaming
+Modern C++ Malware Development Kit for Offensive Security
 
 ## Disclaimer
 > [!WARNING]
@@ -43,3 +43,5 @@ MDK - Malware Development Kit for x64 Windows Red Teaming
 * [https://ntdoc.m417z.com/teb](https://ntdoc.m417z.com/teb)
 * [https://github.com/AbdouRoumi/Custom-GetModuleHandle](https://github.com/AbdouRoumi/Custom-GetModuleHandle)
 * [https://github.com/Speedi13/Custom-GetProcAddress-and-GetModuleHandle-and-more](https://github.com/Speedi13/Custom-GetProcAddress-and-GetModuleHandle-and-more)
+* [https://github.com/gharty03/Conti-Ransomware](https://github.com/gharty03/Conti-Ransomware)
+* [https://github.com/Snowapril/String-Obfuscator-In-Compile-Time](https://github.com/Snowapril/String-Obfuscator-In-Compile-Time)
