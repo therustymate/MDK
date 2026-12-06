@@ -15,11 +15,11 @@ namespace mdk {
     }
 
     [[nodiscard]]
-    constexpr std::size_t c_strnlen(const char* src, std::size_t maxlen) noexcept {
+    constexpr std::size_t c_strnlen(const char* src, std::size_t n) noexcept {
         if (!src) { return 0; }
 
         std::size_t i = 0;
-        while (i < maxlen && src[i] != '\0') { i++; }
+        while (i < n && src[i] != '\0') { i++; }
 
         return i;
     }
@@ -35,11 +35,11 @@ namespace mdk {
     }
 
     [[nodiscard]]
-    constexpr std::size_t c_wcsnlen(const wchar_t* src, std::size_t maxlen) noexcept {
+    constexpr std::size_t c_wcsnlen(const wchar_t* src, std::size_t n) noexcept {
         if (!src) { return 0; }
 
         std::size_t i = 0;
-        while (i < maxlen && src[i] != L'\0') { i++; }
+        while (i < n && src[i] != L'\0') { i++; }
 
         return i;
     }

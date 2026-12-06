@@ -1,8 +1,10 @@
+#ifdef _WIN32
+
 #pragma once
 
 #include "sdk.hpp"
 
-namespace mdk::wintypes {
+namespace mdk::win32 {
 
     typedef struct _MDK_RTL_BALANCED_NODE {
         union {
@@ -88,3 +90,5 @@ namespace mdk::wintypes {
     static_assert(alignof(MDK_RTL_USER_PROCESS_PARAMETERS) == 0x8, "RTL_USER_PROCESS_PARAMETERS Alignment Mismatch");
 
 }
+
+#endif

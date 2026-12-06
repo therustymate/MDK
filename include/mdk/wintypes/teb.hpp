@@ -1,3 +1,5 @@
+#ifdef _WIN32
+
 #pragma once
 
 #include "sdk.hpp"
@@ -17,7 +19,7 @@
  * PPEB -> MDK_PPEB
  */
 
-namespace mdk::wintypes {
+namespace mdk::win32 {
 
     // Forward Declaration
     typedef struct _SOleTlsData SOleTlsData, *PSOleTlsData;
@@ -203,3 +205,5 @@ namespace mdk::wintypes {
     static_assert(alignof(MDK_TEB) == 0x8, "TEB Alignment Mismatch");
 
 }
+
+#endif

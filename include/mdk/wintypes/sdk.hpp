@@ -1,3 +1,5 @@
+#ifdef _WIN32
+
 #pragma once
 
 #if defined(_WIN32)
@@ -12,5 +14,7 @@
 
     #include <windows.h>
     #include <winternl.h>
+
+#endif
 
 #endif

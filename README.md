@@ -14,33 +14,27 @@ MDK - Malware Development Kit for x64 Windows Red Teaming
         * `strcat`, `strncat`, `wcscat`, `wcsncat`
         * `strchr`, `strrchr`, `wcschr`, `wcsrchr`
         * `strcmp`, `strncmp`, `wcscmp`, `wcsncmp`
+        * `stricmp`, `strnicmp`, `wcsicmp`,`wcsnicmp`
         * `strcpy`, `strncpy`, `wcscpy`, `wcsncpy`
         * `strlen`, `strnlen`, `wcslen`, `wcsnlen`
         * `strstr`, `wcsstr`
-        * `tolower`, `toupper`
-        * `towlower`, `towupper`
+        * `tolower`, `toupper`, `towlower`, `towupper`
+        * `mbstowcs`, `wcstombs`
     * Memory CRT Functions
         * `memchr`
         * `memcmp`
         * `memcpy`
         * `memmove`
         * `memset`
-* Custom PEB/TEB
-    * Full Process Environment Block (`PEB`) Structure
-        * Forward-declared Structures
-            * `KERNEL_CALLBACK_TABLE`
-            * `TELEMETRY_COVERAGE_HEADER`
-            * Others
-    * Full Thread Environment Block (`TEB`) Structure
-        * Forward-declared Structures
-            * `SOleTlsData`
-            * `TEB_ACTIVE_FRAME`
-            * Others
-* Custom WinAPI
-    * `GetModuleHandleW`
-    * `GetModuleHandleA`
+* Windows
+    * Wintypes
+        * Full PEB Structure (Partial Forward Declaration)
+        * Full TEB Structure (Partial Forward Declaration)
+        * Others
+    * WinAPI
+        * Custom `GetModuleHandleW` and `GetModuleHandleA`
+        * Custom `GetProcAddress`
 
-</details>
 
 ## References
 * [https://cristeigabriela.github.io/bb-viewer/#/types/PEB?ds=phnt&arch=amd64&mode=user](https://cristeigabriela.github.io/bb-viewer/#/types/PEB?ds=phnt&arch=amd64&mode=user)

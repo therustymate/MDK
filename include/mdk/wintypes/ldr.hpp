@@ -1,9 +1,11 @@
+#ifdef _WIN32
+
 #pragma once
 
 #include "sdk.hpp"
 #include "process.hpp"
 
-namespace mdk::wintypes {
+namespace mdk::win32 {
 
     typedef struct _ACTIVATION_CONTEXT ACTIVATION_CONTEXT, *PACTIVATION_CONTEXT;
     typedef struct _LDR_DDAG_NODE LDR_DDAG_NODE, *PLDR_DDAG_NODE;
@@ -46,39 +48,44 @@ namespace mdk::wintypes {
         union {
             /* 0x0068 | 0x0000 */  UCHAR FlagGroup[4];  /* size: 4, align: 1 */
             /* 0x0068 | 0x0000 */  ULONG Flags;  /* size: 4, align: 4 */
-            struct {
-                /* 0x0068 | 0x0000 */  ULONG PackagedBinary;  /* size: 4, align: 4 */
-                /* 0x0068 | 0x0000 */  ULONG MarkedForRemoval;  /* size: 4, align: 4 */
-                /* 0x0068 | 0x0000 */  ULONG ImageDll;  /* size: 4, align: 4 */
-                /* 0x0068 | 0x0000 */  ULONG LoadNotificationsSent;  /* size: 4, align: 4 */
-                /* 0x0068 | 0x0000 */  ULONG TelemetryEntryProcessed;  /* size: 4, align: 4 */
-                /* 0x0068 | 0x0000 */  ULONG ProcessStaticImport;  /* size: 4, align: 4 */
-                /* 0x0068 | 0x0000 */  ULONG InLegacyLists;  /* size: 4, align: 4 */
-                /* 0x0068 | 0x0000 */  ULONG InIndexes;  /* size: 4, align: 4 */
-                /* 0x0069 | 0x0001 */  ULONG ShimDll;  /* size: 4, align: 4 */
-                /* 0x0069 | 0x0001 */  ULONG InExceptionTable;  /* size: 4, align: 4 */
-                /* 0x0069 | 0x0001 */  ULONG VerifierProvider;  /* size: 4, align: 4 */
-                /* 0x0069 | 0x0001 */  ULONG ShimEngineCalloutSent;  /* size: 4, align: 4 */
-                /* 0x0069 | 0x0001 */  ULONG LoadInProgress;  /* size: 4, align: 4 */
-                /* 0x0069 | 0x0001 */  ULONG LoadConfigProcessed;  /* size: 4, align: 4 */
-                /* 0x0069 | 0x0001 */  ULONG EntryProcessed;  /* size: 4, align: 4 */
-                /* 0x0069 | 0x0001 */  ULONG ProtectDelayLoad;  /* size: 4, align: 4 */
-                /* 0x006A | 0x0002 */  ULONG AuxIatCopyPrivate;  /* size: 4, align: 4 */
-                /* 0x006A | 0x0002 */  ULONG ReservedFlags3;  /* size: 4, align: 4 */
-                /* 0x006A | 0x0002 */  ULONG DontCallForThreads;  /* size: 4, align: 4 */
-                /* 0x006A | 0x0002 */  ULONG ProcessAttachCalled;  /* size: 4, align: 4 */
-                /* 0x006A | 0x0002 */  ULONG ProcessAttachFailed;  /* size: 4, align: 4 */
-                /* 0x006A | 0x0002 */  ULONG ScpInExceptionTable;  /* size: 4, align: 4 */
-                /* 0x006A | 0x0002 */  ULONG CorImage;  /* size: 4, align: 4 */
-                /* 0x006A | 0x0002 */  ULONG DontRelocate;  /* size: 4, align: 4 */
-                /* 0x006B | 0x0003 */  ULONG CorILOnly;  /* size: 4, align: 4 */
-                /* 0x006B | 0x0003 */  ULONG ChpeImage;  /* size: 4, align: 4 */
-                /* 0x006B | 0x0003 */  ULONG ChpeEmulatorImage;  /* size: 4, align: 4 */
-                /* 0x006B | 0x0003 */  ULONG ReservedFlags5;  /* size: 4, align: 4 */
-                /* 0x006B | 0x0003 */  ULONG Redirected;  /* size: 4, align: 4 */
-                /* 0x006B | 0x0003 */  ULONG ReservedFlags6;  /* size: 4, align: 4 */
-                /* 0x006B | 0x0003 */  ULONG CompatDatabaseProcessed;  /* size: 4, align: 4 */
-            };  /* size: 4, align: 4 */
+            
+            // NtDoc: https://ntdoc.m417z.com/ldr_data_table_entry
+
+            struct
+            {
+                ULONG PackagedBinary : 1;
+                ULONG MarkedForRemoval : 1;
+                ULONG ImageDll : 1;
+                ULONG LoadNotificationsSent : 1;
+                ULONG TelemetryEntryProcessed : 1;
+                ULONG ProcessStaticImport : 1;
+                ULONG InLegacyLists : 1;
+                ULONG InIndexes : 1;
+                ULONG ShimDll : 1;
+                ULONG InExceptionTable : 1;
+                ULONG VerifierProvider : 1; // 24H2
+                ULONG ShimEngineCalloutSent : 1; // 24H2
+                ULONG LoadInProgress : 1;
+                ULONG LoadConfigProcessed : 1; // WIN10
+                ULONG EntryProcessed : 1;
+                ULONG ProtectDelayLoad : 1; // WINBLUE
+                ULONG AuxIatCopyPrivate : 1; // 24H2
+                ULONG ReservedFlags3 : 1;
+                ULONG DontCallForThreads : 1;
+                ULONG ProcessAttachCalled : 1;
+                ULONG ProcessAttachFailed : 1;
+                ULONG ScpInExceptionTable : 1; // CorDeferredValidate before 24H2
+                ULONG CorImage : 1;
+                ULONG DontRelocate : 1;
+                ULONG CorILOnly : 1;
+                ULONG ChpeImage : 1; // RS4
+                ULONG ChpeEmulatorImage : 1; // WIN11
+                ULONG ReservedFlags5 : 1;
+                ULONG Redirected : 1;
+                ULONG ReservedFlags6 : 2;
+                ULONG CompatDatabaseProcessed : 1;
+            };
+            
         };  /* size: 4, align: 4 */
         /* 0x006C */  USHORT ObsoleteLoadCount;  /* size: 2, align: 2 */
         /* 0x006E */  USHORT TlsIndex;  /* size: 2, align: 2 */
@@ -121,3 +128,5 @@ namespace mdk::wintypes {
     typedef _MDK_PEB_LDR_DATA * MDK_PPEB_LDR_DATA;
 
 }
+
+#endif

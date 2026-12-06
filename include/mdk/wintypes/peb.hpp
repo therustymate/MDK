@@ -1,3 +1,5 @@
+#ifdef _WIN32
+
 #pragma once
 
 #include "sdk.hpp"
@@ -28,7 +30,7 @@
  *  PRTL_USER_PROCESS_PARAMETERS    -> MDK_PRTL_USER_PROCESS_PARAMETERS
  */
 
-namespace mdk::wintypes {
+namespace mdk::win32 {
 
     // Forward Declaration
     typedef struct _KERNEL_CALLBACK_TABLE KERNEL_CALLBACK_TABLE, *PKERNEL_CALLBACK_TABLE;
@@ -262,3 +264,5 @@ namespace mdk::wintypes {
     static_assert(alignof(MDK_PEB) == 0x8, "PEB Alignment Mismatch");
 
 }
+
+#endif
