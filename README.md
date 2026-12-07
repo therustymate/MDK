@@ -1,11 +1,34 @@
-# MDK
-C++ Malware Development Kit for Offensive Security
+<div align="center">
+<h1>MDK</h1>
+<h3>C++ Malware Development Kit for Offensive Security</h3>
+
+![Version](https://img.shields.io/badge/Version-v0.1.0-blue)
+![C++](https://img.shields.io/badge/C++-17-00599C)
+![Architecture](https://img.shields.io/badge/Arch-x86--64-blue)
+![License](https://img.shields.io/github/license/therustymate/MDK)
+![Status](https://img.shields.io/badge/Status-Experimental-yellow)
+
+---
 
 ![GCC](https://img.shields.io/badge/GCC-supported-brightgreen)
 ![Clang](https://img.shields.io/badge/Clang-supported-brightgreen)
 ![MinGW-w64](https://img.shields.io/badge/MinGW--w64-supported-brightgreen)
 ![MSVC](https://img.shields.io/badge/MSVC-unverified-lightgrey)
 ![Clang-cl](https://img.shields.io/badge/Clang--cl-unverified-lightgrey)
+
+---
+
+<p align="center">
+    <a href="#Features">Features</a>
+    &nbsp;&nbsp;|&nbsp;&nbsp;
+    <a href="#Requirements">Requirements</a>
+    &nbsp;&nbsp;|&nbsp;&nbsp;
+    <a href="#Build">Build</a>
+    &nbsp;&nbsp;|&nbsp;&nbsp;
+    <a href="#References">References</a>
+</p>
+
+</div>
 
 ## Disclaimer
 > [!WARNING]
@@ -41,6 +64,31 @@ C++ Malware Development Kit for Offensive Security
         * Custom `GetModuleHandleW` and `GetModuleHandleA`
         * Custom `GetProcAddress`
 
+
+## Requirements
+- **Architecture:** x86-64 (AMD64)
+- **Language Standard:** C++17 or later
+- **Compiler:** GCC, Clang, or MinGW-w64
+- **Operating System:** Windows or Linux (module-dependent)
+- **Python:** Python 3.9 or later (required for the build script)
+
+> [!NOTE]
+> MDK currently targets the x86-64 architecture.
+> x86 (32-bit) and ARM64 are not officially supported.
+> MSVC and Clang-cl compatibility has not yet been verified.
+
+## Build
+```bash
+CXX="[COMPILER]" python3 build.py [-h] [--root ROOT] [--output OUTPUT] [--modules MODULES] [--version VERSION] [--list-modules] [--test]
+
+  -h, --help         show this help message and exit
+  --root ROOT
+  --output OUTPUT
+  --modules MODULES  all or comma-separated module names
+  --version VERSION  override the value in VERSION
+  --list-modules
+  --test             compile test/*.cpp and test/<name>/*.cpp into bin/
+```
 
 ## References
 * [https://cristeigabriela.github.io/bb-viewer/#/types/PEB?ds=phnt&arch=amd64&mode=user](https://cristeigabriela.github.io/bb-viewer/#/types/PEB?ds=phnt&arch=amd64&mode=user)
