@@ -1,5 +1,5 @@
 # MDK
-Modern C++ Malware Development Kit for Offensive Security
+C++ Malware Development Kit for Offensive Security
 
 ## Disclaimer
 > [!WARNING]
