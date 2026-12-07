@@ -1,6 +1,12 @@
 # MDK
 C++ Malware Development Kit for Offensive Security
 
+![GCC](https://img.shields.io/badge/GCC-supported-brightgreen)
+![Clang](https://img.shields.io/badge/Clang-supported-brightgreen)
+![MinGW-w64](https://img.shields.io/badge/MinGW--w64-supported-brightgreen)
+![MSVC](https://img.shields.io/badge/MSVC-unverified-lightgrey)
+![Clang-cl](https://img.shields.io/badge/Clang--cl-unverified-lightgrey)
+
 ## Disclaimer
 > [!WARNING]
 > This project and all associated materials are provided **strictly for authorized red teaming and educational purposes only**.

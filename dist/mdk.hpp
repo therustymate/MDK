@@ -6,7 +6,7 @@
  *
  * MDK Build Version:       v0.1.0
  * MDK Build Date (UTC):    2026-12-07
- * MDK Build Git Commit:    1c925b6cfdcb
+ * MDK Build Git Commit:    52a6be590102
  * MDK Build Root:          .
  * MDK Build Output:        dist/mdk.hpp
  * MDK Build Modules:       core, crt, obfuscation, winapi, wintypes
