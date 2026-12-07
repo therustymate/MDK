@@ -54,6 +54,9 @@
         * `memcpy`
         * `memmove`
         * `memset`
+* Obfuscation
+    * String Obfuscation Macros
+        * PRNG-based XOR Narrow/Wide String Obfuscation
 * Windows
     * Wintypes
         * Full PEB Structure (Partial Forward Declaration)
