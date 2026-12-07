@@ -1,14 +1,13 @@
 <div align="center">
+
 <h1>MDK</h1>
 <h3>C++ Malware Development Kit for Offensive Security</h3>
 
 ![Version](https://img.shields.io/badge/Version-v0.1.0-blue)
-![C++](https://img.shields.io/badge/C++-17-00599C)
+![C++](https://img.shields.io/badge/C%2B%2B-17-00599C)
 ![Architecture](https://img.shields.io/badge/Arch-x86--64-blue)
 ![License](https://img.shields.io/github/license/therustymate/MDK)
 ![Status](https://img.shields.io/badge/Status-Experimental-yellow)
-
----
 
 ![GCC](https://img.shields.io/badge/GCC-supported-brightgreen)
 ![Clang](https://img.shields.io/badge/Clang-supported-brightgreen)
@@ -18,14 +17,14 @@
 
 ---
 
-<p align="center">
-    <a href="#Features">Features</a>
+<p>
+    <a href="#features">Features</a>
     &nbsp;&nbsp;|&nbsp;&nbsp;
-    <a href="#Requirements">Requirements</a>
+    <a href="#requirements">Requirements</a>
     &nbsp;&nbsp;|&nbsp;&nbsp;
-    <a href="#Build">Build</a>
+    <a href="#build">Build</a>
     &nbsp;&nbsp;|&nbsp;&nbsp;
-    <a href="#References">References</a>
+    <a href="#references">References</a>
 </p>
 
 </div>
