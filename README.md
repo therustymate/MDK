@@ -35,36 +35,47 @@
 > 
 > **Unauthorized engagements using this project and associated materials are strictly prohibited**. Unauthorized access on devices using this project and associated materials may cause serious legal consequences.
 
+
 ## Features
 
-* Custom CRT
-    * String CRT Functions
-        * `strcat`, `strncat`, `wcscat`, `wcsncat`
-        * `strchr`, `strrchr`, `wcschr`, `wcsrchr`
-        * `strcmp`, `strncmp`, `wcscmp`, `wcsncmp`
-        * `stricmp`, `strnicmp`, `wcsicmp`,`wcsnicmp`
-        * `strcpy`, `strncpy`, `wcscpy`, `wcsncpy`
-        * `strlen`, `strnlen`, `wcslen`, `wcsnlen`
-        * `strstr`, `wcsstr`
-        * `tolower`, `toupper`, `towlower`, `towupper`
-        * `mbstowcs`, `wcstombs`
-    * Memory CRT Functions
-        * `memchr`
-        * `memcmp`
-        * `memcpy`
-        * `memmove`
-        * `memset`
-* Obfuscation
-    * String Obfuscation Macros
-        * PRNG-based XOR Narrow/Wide String Obfuscation
-* Windows
-    * Wintypes
-        * Full PEB Structure (Partial Forward Declaration)
-        * Full TEB Structure (Partial Forward Declaration)
-        * Others
-    * WinAPI
-        * Custom `GetModuleHandleW` and `GetModuleHandleA`
-        * Custom `GetProcAddress`
+<details>
+<summary><b>Custom CRT</b></summary>
+
+* String CRT Functions
+    * `strcat`, `strncat`, `wcscat`, `wcsncat`
+    * `strchr`, `strrchr`, `wcschr`, `wcsrchr`
+    * `strcmp`, `strncmp`, `wcscmp`, `wcsncmp`
+    * `stricmp`, `strnicmp`, `wcsicmp`, `wcsnicmp`
+    * `strcpy`, `strncpy`, `wcscpy`, `wcsncpy`
+    * `strlen`, `strnlen`, `wcslen`, `wcsnlen`
+    * `strstr`, `wcsstr`
+    * `tolower`, `toupper`, `towlower`, `towupper`
+    * `mbstowcs`, `wcstombs`
+* Memory CRT Functions
+    * `memchr`, `memcmp`, `memcpy`, `memmove`, `memset`
+
+</details>
+
+<details>
+<summary><b>Obfuscation</b></summary>
+
+* String Obfuscation Macros
+    * PRNG-based XOR Narrow/Wide String Obfuscation
+
+</details>
+
+<details>
+<summary><b>Windows</b></summary>
+
+* Wintypes
+    * Full PEB Structure (Partial Forward Declaration)
+    * Full TEB Structure (Partial Forward Declaration)
+    * Others
+* WinAPI
+    * Custom `GetModuleHandleW` and `GetModuleHandleA`
+    * Custom `GetProcAddress`
+
+</details>
 
 
 ## Requirements
@@ -79,6 +90,7 @@
 > x86 (32-bit) and ARM64 are not officially supported.
 > MSVC and Clang-cl compatibility has not yet been verified.
 
+
 ## Build
 ```bash
 CXX="[COMPILER]" python3 build.py [-h] [--root ROOT] [--output OUTPUT] [--modules MODULES] [--version VERSION] [--list-modules] [--test]
@@ -91,6 +103,7 @@ CXX="[COMPILER]" python3 build.py [-h] [--root ROOT] [--output OUTPUT] [--module
   --list-modules
   --test             compile test/*.cpp and test/<name>/*.cpp into bin/
 ```
+
 
 ## References
 * [https://cristeigabriela.github.io/bb-viewer/#/types/PEB?ds=phnt&arch=amd64&mode=user](https://cristeigabriela.github.io/bb-viewer/#/types/PEB?ds=phnt&arch=amd64&mode=user)
