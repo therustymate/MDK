@@ -45,3 +45,4 @@ Modern C++ Malware Development Kit for Offensive Security
 * [https://github.com/Speedi13/Custom-GetProcAddress-and-GetModuleHandle-and-more](https://github.com/Speedi13/Custom-GetProcAddress-and-GetModuleHandle-and-more)
 * [https://github.com/gharty03/Conti-Ransomware](https://github.com/gharty03/Conti-Ransomware)
 * [https://github.com/Snowapril/String-Obfuscator-In-Compile-Time](https://github.com/Snowapril/String-Obfuscator-In-Compile-Time)
+* [https://specterops.io/blog/2022/07/20/encrypting-strings-at-compile-time/](https://specterops.io/blog/2022/07/20/encrypting-strings-at-compile-time/)
