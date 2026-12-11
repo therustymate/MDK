@@ -10,6 +10,11 @@ from pathlib import Path
 INCLUDE_RE = re.compile(r'^\s*#\s*include\s*[<"]([^>"]+)[>"]\s*(?://.*)?$')
 PRAGMA_ONCE_RE = re.compile(r'^\s*#\s*pragma\s+once\b')
 
+# Always processed first so its pragmas/directives apply to the entire
+# amalgamated output, regardless of module ordering.
+PINNED_HEADER_NAME = "prologue.hpp"
+FOOTER_HEADER_NAME = "epilogue.hpp"
+
 
 def git_commit(root: Path) -> str:
     try:
@@ -53,9 +58,24 @@ def local_header(current: Path, name: str, include_dir: Path) -> Path | None:
 
 
 def amalgamate(headers: list[Path], include_dir: Path) -> tuple[str, int]:
+    # flag.hpp → 항상 맨 앞, footer.hpp → 항상 맨 뒤.
+    # 같은 이름이 우연히 겹치는 경우 footer가 우선.
+    footers = [h for h in headers if h.name == FOOTER_HEADER_NAME]
+    pinned = [
+        h for h in headers
+        if h.name == PINNED_HEADER_NAME and h.name != FOOTER_HEADER_NAME
+    ]
+    middles = [
+        h for h in headers
+        if h.name not in (PINNED_HEADER_NAME, FOOTER_HEADER_NAME)
+    ]
+    ordered = pinned + middles
+
     seen: set[Path] = set()
     active: set[Path] = set()
     output: list[str] = []
+    # 최종 단계에서 방문할 footer 목록 (top-level 선택분 + 순회 중 발견분)
+    pending_footers: list[Path] = list(footers)
 
     def visit(path: Path) -> None:
         if path in active:
@@ -70,8 +90,16 @@ def amalgamate(headers: list[Path], include_dir: Path) -> tuple[str, int]:
             if PRAGMA_ONCE_RE.match(line):
                 continue
             include = INCLUDE_RE.match(line)
-            dependency = local_header(path, include.group(1), include_dir) if include else None
+            dependency = (
+                local_header(path, include.group(1), include_dir) if include else None
+            )
             if dependency is not None:
+                # footer.hpp는 어디서 include되든 지금 인라인하지 않고
+                # 최종 단계로 미룬다.
+                if dependency.name == FOOTER_HEADER_NAME:
+                    if dependency not in pending_footers:
+                        pending_footers.append(dependency)
+                    continue
                 visit(dependency)
             else:
                 output.append(line)
@@ -80,8 +108,14 @@ def amalgamate(headers: list[Path], include_dir: Path) -> tuple[str, int]:
         active.remove(path)
         seen.add(path)
 
-    for header in headers:
+    # 1) flag.hpp → 중간 헤더 순서로 순회
+    for header in ordered:
         visit(header)
+
+    # 2) footer.hpp → 그 무엇보다 마지막
+    for footer in pending_footers:
+        visit(footer)
+
     return "\n".join(output).rstrip() + "\n", len(seen)
 
 
@@ -97,7 +131,6 @@ def compile_tests(root: Path, output_path: Path) -> None:
     if not test_dir.is_dir():
         raise ValueError(f"Test directory not found: {test_dir}")
 
-    # test/<name>/*.cpp -> bin/<name>; test/<name>.cpp -> bin/<name>
     groups: dict[str, list[Path]] = {}
     owners: dict[str, Path] = {}
     for source in sorted(test_dir.rglob("*.cpp")):
@@ -129,6 +162,7 @@ def compile_tests(root: Path, output_path: Path) -> None:
         print(f"Compiling {name} ({len(sources)} source(s))...", flush=True)
         subprocess.run(cmd, cwd=root, check=True)
         print(f"Built {display_path(executable, root)}")
+
 
 def get_version(root: Path) -> str:
     path = root / "include" / "mdk" / "core" / "version.hpp"
